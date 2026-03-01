@@ -1,0 +1,44 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "./internal/infra/db/schema"
+    queries: "./internal/modules/user/repository/queries/queries.sql"
+    gen:
+      go:
+        out: "./internal/modules/user/repository/queries/sqlc_gen"
+        package: "userqueries"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_prepared_queries: false
+        emit_interface: false
+        emit_exact_table_names: false
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+  - engine: "postgresql"
+    schema: "./internal/infra/db/schema"
+    queries: "./internal/modules/articles/repository/queries/queries.sql"
+    gen:
+      go:
+        out: "./internal/modules/articles/repository/queries/sqlc_gen"
+        package: "articlesqueries"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_prepared_queries: false
+        emit_interface: false
+        emit_exact_table_names: false
+        overrides:
+          - db_type: "serial4"
+            go_type: "int64"
+          - db_type: "varchar"
+            go_type: "string"
+          - db_type: "text"
+            go_type: "string"
+          - db_type: "timestamp"
+            go_type: "time.Time"
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"

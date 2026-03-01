@@ -1,0 +1,44 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Output of `go build`
+/bin/
+/build/
+/dist/
+
+# Air related
+/tmp/
+.air/
+.air.toml # Only if you want to keep the config local and not versioned
+
+# Dependency directories (if using vendoring)
+vendor/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Coverage files
+coverage.out
+
+# Ignore all .env files
+.env
+.env.*
+
+# But keep .env.example
+!.env.example
